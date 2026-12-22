@@ -1,0 +1,54 @@
+services:
+  # Unified Full-Stack Web Service (React SPA + Express API + Socket.IO)
+  - type: web
+    name: sahoomart-ai
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: USE_IN_MEMORY_DB
+        value: "false"
+      - key: MONGODB_URI
+        sync: false # Paste your MongoDB Atlas connection string in Render dashboard
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: ENABLE_DEMO_ACCOUNTS
+        value: "true"
+      - key: ALLOW_PAYMENT_SIMULATOR
+        value: "true"
+      - key: ALLOW_ADMIN_SIGNUP
+        value: "true"
+      - key: ADMIN_SETUP_CODE
+        sync: false # Set your private Super Admin setup code in Render dashboard
+      - key: AI_ENGINE_MODE
+        value: auto
+      # Optional: deploy the Python AI service below and paste its https://...onrender.com URL here
+      # - key: AI_SERVICE_URL
+      #   value: https://sahoomart-ai-engine.onrender.com
+
+  # Optional Python FastAPI AI Microservice (uncomment to deploy alongside Node app)
+  # - type: web
+  #   name: sahoomart-ai-engine
+  #   runtime: python
+  #   plan: free
+  #   region: singapore
+  #   rootDir: apps/ai-service
+  #   buildCommand: pip install -r requirements.txt
+  #   startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+  #   healthCheckPath: /health
+  #   envVars:
+  #     - key: PYTHON_VERSION
+  #       value: 3.11.9

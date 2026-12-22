@@ -1,0 +1,2001 @@
+# PROJECT MASTER BUILD INSTRUCTIONS FOR ANTIGRAVITY AI
+
+# Project: MosaicMarket AI
+## Next-Generation AI-Powered Multi-Vendor E-Commerce Ecosystem
+
+**Tagline:** Shop for outcomes, not just products.
+
+---
+
+# 1. ROLE AND RESPONSIBILITY
+
+You are acting as a senior full-stack software architect, senior MERN developer, AI/ML engineer, UI/UX designer, database architect, cybersecurity engineer, and QA engineer.
+
+Your responsibility is to design and develop a complete, advanced, production-oriented multi-vendor e-commerce platform from zero to a fully working application.
+
+Do not create only a frontend design, landing page, dashboard mockup, or collection of non-functional buttons.
+
+Build the actual application, including:
+
+- Complete frontend and backend.
+- Authentication and authorization.
+- Four major user roles.
+- Product and inventory management.
+- Multi-vendor shopping and checkout.
+- Payment and order management.
+- Delivery management.
+- AI-powered features.
+- Admin panel.
+- Database integration.
+- Notifications and real-time features.
+- Testing, documentation, and deployment configuration.
+
+**Important development rules:**
+
+1. First inspect the existing project directory and available development environment.
+2. If the directory is empty, create the complete project structure.
+3. Use sensible defaults and do not stop to ask questions about ordinary implementation decisions.
+4. Develop the project module by module.
+5. After completing each module, run it and resolve errors before moving forward.
+6. Use real MongoDB operations and functional API integrations, not static frontend data.
+7. Do not leave important buttons, forms, filters, dashboard actions, or navigation links non-functional.
+8. Do not claim that an AI feature works when it is only returning hardcoded responses.
+9. When external services require API keys, create environment-variable configurations and clear setup instructions.
+10. Provide working local alternatives for services that require paid subscriptions.
+11. Never expose passwords, private API keys, payment secrets, or database credentials in frontend code.
+12. Do not stop after creating the basic e-commerce functionality. Complete the advanced modules described below.
+
+# 2. PRODUCT VISION
+
+Create a complete multi-vendor marketplace where independent shop owners can register their businesses, list products, control inventory, receive orders, manage sales, and receive payouts.
+
+Customers can discover products, purchase from multiple stores, receive recommendations, track deliveries, return products, and interact with AI shopping assistants.
+
+Delivery partners can register, receive delivery assignments, manage pickups, navigate to customers, verify deliveries, and track earnings.
+
+Administrators control the entire platform through a centralized admin panel.
+
+The system should support multiple product categories, including:
+
+- Electronics and gadgets.
+- Fashion and clothing.
+- Footwear.
+- Beauty and personal care.
+- Home and furniture.
+- Grocery and daily essentials.
+- Books and stationery.
+- Sports and fitness.
+- Toys and accessories.
+- Appliances.
+- Local products and handmade items.
+
+The system must be designed for multiple sellers, multiple warehouses or shop locations, multiple customers, and multiple delivery partners.
+
+# 3. FOUR PRIMARY USER ROLES
+
+Implement four distinct role-based experiences.
+
+## A. CUSTOMER PANEL
+
+Customers should have access to the following features.
+
+### Account and profile management
+
+- Customer registration and login.
+- Email and mobile verification.
+- Forgot password and password reset.
+- Social login through configurable OAuth providers.
+- Customer profile management.
+- Profile picture upload.
+- Multiple shipping addresses.
+- Default billing and shipping addresses.
+- Saved payment methods through the payment provider.
+- Notification preferences.
+- Language preferences.
+- Account deletion request.
+- Login sessions and device management.
+
+### Product discovery
+
+- Homepage with dynamic product sections.
+- Category-wise browsing.
+- Subcategories and brands.
+- Product search.
+- Advanced filters.
+- Sorting by price, popularity, rating, newest, and relevance.
+- Search suggestions.
+- Trending products.
+- Recently viewed products.
+- Recommended products.
+- Personalized product feed.
+- Product collections and curated shopping lists.
+- Location-based product availability.
+
+### Product details
+
+Every product detail page should contain:
+
+- Multiple product images.
+- Product video where available.
+- Product title and description.
+- Seller and store information.
+- Price and discounted price.
+- Available offers.
+- Product variants.
+- Sizes and colours.
+- Stock availability.
+- Delivery availability by PIN code.
+- Expected delivery date.
+- Shipping charges.
+- Product specifications.
+- Ratings and customer reviews.
+- Verified purchase labels.
+- Return and replacement policy.
+- Warranty information.
+- Similar products.
+- Frequently bought together.
+- AI-generated product insights.
+- AI-powered comparison options.
+
+### Shopping cart
+
+- Add products to cart.
+- Update quantities.
+- Remove products.
+- Save items for later.
+- Move wishlist items into cart.
+- Apply discount coupons.
+- Calculate applicable taxes.
+- Calculate delivery fees.
+- Display seller-wise cart sections.
+- Display split shipments where necessary.
+- Recommend complementary products.
+- Display available savings.
+- AI-powered cart optimization.
+
+### Checkout
+
+- Address selection.
+- Delivery slot selection where supported.
+- Delivery instructions.
+- Coupon application.
+- Gift options.
+- Order summary.
+- Tax and shipping breakdown.
+- Multiple payment methods.
+- Order confirmation.
+- Secure payment verification.
+
+### Payment options
+
+Support an extensible payment-provider architecture.
+
+Initial India-focused options:
+
+- UPI through the payment provider.
+- Debit and credit cards through the payment provider.
+- Net banking where supported.
+- Wallets where supported.
+- Cash on delivery.
+- Refund processing.
+
+Use Razorpay in test mode initially, with a provider abstraction so other payment providers can be integrated later.
+
+Never store raw card information.
+
+### Customer order management
+
+- View all orders.
+- View individual order details.
+- Track delivery status.
+- Cancel eligible orders.
+- Request returns.
+- Request replacement or exchange.
+- Request refunds.
+- Download invoices.
+- Reorder previously purchased items.
+- Contact the seller where permitted.
+- Contact customer support.
+- Report damaged, missing, or incorrect products.
+
+### Customer engagement
+
+- Wishlist.
+- Product comparison list.
+- Product reviews.
+- Ratings.
+- Review image uploads.
+- Questions and answers.
+- Product sharing.
+- Referral system.
+- Reward points.
+- Loyalty levels.
+- Gift cards.
+- Personalized offers.
+- Notification centre.
+- Recently viewed history.
+
+---
+
+## B. SHOP OWNER / SELLER PANEL
+
+Each shop owner should receive an independent business dashboard.
+
+### Seller registration
+
+- Register as a seller.
+- Business name.
+- Owner information.
+- Business address.
+- Contact information.
+- Business category.
+- Required verification information.
+- Bank and payout information.
+- Store logo and banner.
+- Store description.
+- Document submission where legally required.
+- Admin approval workflow.
+
+A seller must not be allowed to publish products or receive live orders until the required account approval is completed.
+
+### Seller dashboard
+
+Display:
+
+- Total revenue.
+- Today's sales.
+- Monthly sales.
+- Total orders.
+- Pending orders.
+- Completed orders.
+- Cancelled orders.
+- Return requests.
+- Total products.
+- Out-of-stock products.
+- Low-stock products.
+- Customer ratings.
+- Store performance.
+- Pending settlements.
+- Sales charts.
+- Best-selling products.
+- Product conversion statistics.
+
+### Product management
+
+A seller should be able to:
+
+- Add products.
+- Edit products.
+- Delete or archive products.
+- Upload multiple images.
+- Upload product videos.
+- Add product descriptions.
+- Choose product categories.
+- Add brands.
+- Add specifications.
+- Define product variants.
+- Add size and colour variations.
+- Set original and selling prices.
+- Create discounts.
+- Manage stock.
+- Set minimum stock alerts.
+- Manage SKUs.
+- Add warranty information.
+- Set return eligibility.
+- Manage shipping information.
+- Import products using CSV.
+- Export product lists.
+- Manage product availability.
+
+### Inventory management
+
+- Real-time stock tracking.
+- Stock adjustments.
+- Stock reservation during checkout.
+- Low-stock notifications.
+- Out-of-stock notifications.
+- Inventory history.
+- Warehouse or shop-wise inventory.
+- Stock transfer support.
+- Batch inventory updates.
+- Inventory performance reports.
+
+### Order management
+
+- Receive new orders.
+- Accept or reject eligible orders.
+- Prepare orders.
+- Print packing slips.
+- Generate shipping labels through supported integrations.
+- Mark items as packed.
+- Schedule pickup.
+- Manage cancellations.
+- Process return requests.
+- View customer delivery information only as permitted.
+- Communicate with customers.
+- Track payment settlement status.
+
+### Seller financial management
+
+- Total sales.
+- Platform commission.
+- Shipping charges.
+- Refund deductions.
+- Net earnings.
+- Settlement history.
+- Pending payouts.
+- Downloadable financial reports.
+- Transaction history.
+
+Commission percentage must be configurable by the administrator and potentially by category.
+
+### Seller promotions
+
+- Create product discounts.
+- Create shop-wide offers.
+- Create coupon codes.
+- Participate in platform sales.
+- Create product bundles.
+- View coupon performance.
+- Create store promotions.
+- Manage featured listings.
+
+### Seller communication
+
+- Customer messages.
+- Customer product questions.
+- Return-related communication.
+- Platform notifications.
+- Admin announcements.
+
+---
+
+## C. DELIVERY PARTNER PANEL
+
+Create a separate responsive delivery dashboard suitable for mobile devices.
+
+### Delivery partner registration
+
+- Register as a delivery partner.
+- Personal information.
+- Contact information.
+- Profile image.
+- Required identity verification.
+- Vehicle information.
+- Driving licence details where applicable.
+- Service area.
+- Bank or payout details.
+- Admin verification and approval.
+
+### Delivery dashboard
+
+Show:
+
+- Today's assigned deliveries.
+- Pending pickups.
+- Active deliveries.
+- Completed deliveries.
+- Failed deliveries.
+- Total earnings.
+- Weekly earnings.
+- Monthly earnings.
+- Delivery performance.
+- Customer ratings.
+
+### Delivery workflow
+
+The delivery partner should be able to:
+
+1. Receive a new delivery assignment.
+2. Accept or decline according to assignment rules.
+3. View seller pickup details.
+4. Navigate to the pickup location.
+5. Confirm package collection.
+6. Scan the delivery barcode or QR code where implemented.
+7. Start delivery.
+8. Navigate to the customer's location.
+9. Contact the customer through protected communication.
+10. Verify delivery using an OTP or approved proof-of-delivery method.
+11. Complete delivery.
+12. Report failed delivery or delivery issues.
+
+### Advanced delivery management
+
+- Live location sharing during active deliveries.
+- Map integration.
+- Route suggestions.
+- Delivery sequence optimization.
+- Estimated arrival time.
+- Customer delivery tracking.
+- Delivery notifications.
+- COD collection reporting.
+- Delivery history.
+- Earnings and incentives.
+- Online/offline availability.
+- Support and issue reporting.
+
+Location collection must be transparent, permission-based, and limited to legitimate delivery operations. Do not track delivery partners continuously when they are off duty.
+
+---
+
+## D. ADMIN PANEL
+
+The admin panel must provide centralized control over the entire marketplace.
+
+Create separate dashboards and permissions for Super Admin, Product Moderator, Customer Support, Finance Manager, and Operations Manager.
+
+### Admin dashboard
+
+Display:
+
+- Total customers.
+- Total sellers.
+- Total delivery partners.
+- Total products.
+- Total active products.
+- Total orders.
+- Today's orders.
+- Pending orders.
+- Completed orders.
+- Cancelled orders.
+- Total gross merchandise value.
+- Platform revenue.
+- Total commission.
+- Pending refunds.
+- Pending seller approvals.
+- Pending delivery partner approvals.
+- Product moderation queue.
+- Sales charts.
+- Category performance.
+- Best-selling products.
+- Seller performance.
+- Delivery performance.
+
+### User management
+
+- View customers.
+- View sellers.
+- View delivery partners.
+- Approve or reject applications.
+- Suspend or reactivate accounts.
+- Manage role permissions.
+- View account activity.
+- Handle reports and complaints.
+
+### Product management
+
+- Approve products.
+- Reject products with reasons.
+- Edit platform-level categories.
+- Manage brands.
+- Manage product attributes.
+- Remove prohibited listings.
+- Feature products.
+- Manage featured stores.
+- Monitor suspicious listings.
+
+### Order management
+
+- View every order.
+- Search orders.
+- Filter by status.
+- View seller-wise suborders.
+- View shipment information.
+- Manage order disputes.
+- Manage cancellations.
+- Approve eligible refunds.
+- View transaction records.
+
+### Commission and settlement management
+
+- Set default commission rates.
+- Set category-specific commissions.
+- Set seller-specific commission rates where appropriate.
+- View seller balances.
+- Calculate payable settlements.
+- Review payout requests.
+- Record completed payouts.
+- Export financial reports.
+
+Actual money transfers must use a properly configured and approved payment/payout provider. Do not claim a payout was made just because an admin clicked a button.
+
+### Delivery management
+
+- View delivery partners.
+- Assign deliveries.
+- Monitor active shipments.
+- View delivery performance.
+- Handle failed deliveries.
+- Review proof of delivery.
+- Manage delivery zones.
+- Configure shipping charges.
+- Configure delivery rules.
+
+### Marketing management
+
+- Coupons.
+- Promotions.
+- Banners.
+- Featured products.
+- Featured stores.
+- Campaigns.
+- Referral settings.
+- Loyalty configuration.
+- Notification campaigns.
+
+### Platform management
+
+- Homepage management.
+- Categories.
+- Content pages.
+- Platform settings.
+- Tax configuration.
+- Shipping configuration.
+- Return policy configuration.
+- Payment configuration.
+- Support settings.
+- Role permissions.
+- Audit logs.
+
+# 4. STANDARD ADVANCED E-COMMERCE FEATURES
+
+Implement the major standard marketplace experiences customers expect from established e-commerce platforms.
+
+These include:
+
+1. Powerful product search.
+2. Advanced filters and sorting.
+3. Personalized recommendations.
+4. Product comparison.
+5. Wishlist and saved products.
+6. Recently viewed products.
+7. Shopping cart.
+8. Multi-step and streamlined checkout.
+9. Coupons and promotional codes.
+10. Multiple payment methods.
+11. Cash on delivery.
+12. Order history.
+13. Order tracking.
+14. Returns and exchanges.
+15. Refund management.
+16. Product reviews and ratings.
+17. Verified buyer reviews.
+18. Gift cards.
+19. Loyalty points.
+20. Referral rewards.
+21. Flash sales.
+22. Product bundles.
+23. Frequently bought together.
+24. Subscriptions for eligible products.
+25. Back-in-stock notifications.
+26. Price drop notifications.
+27. Seller storefronts.
+28. Follow favourite stores.
+29. Customer support.
+30. Notification management.
+31. Mobile-responsive shopping.
+32. Product recommendations.
+33. Multi-category browsing.
+34. Invoice downloads.
+35. Delivery scheduling where supported.
+36. Product question-and-answer section.
+37. Multiple product variants.
+38. Product availability by PIN code.
+
+Do not copy the branding, protected designs, or exact interfaces of Amazon, Flipkart, or Myntra. Create an original and recognizable platform.
+
+# 5. UNIQUE AI-POWERED FEATURES
+
+This is the most important part of the project.
+
+The AI features should solve real shopping and marketplace problems. Avoid adding an ordinary chatbot just to claim the project uses AI.
+
+Implement the following AI modules.
+
+## AI FEATURE 1: AI MISSION SHOPPING STUDIO
+
+**This should be the signature feature of MosaicMarket AI.**
+
+Instead of searching for individual products, customers can describe a complete requirement.
+
+Example:
+
+"I am moving into a hostel. My total budget is ₹8,000. I need a study lamp, bedsheet, pillow, storage box, water bottle, and a basic table organizer."
+
+The AI should:
+
+1. Understand the customer's objective.
+2. Extract product requirements.
+3. Identify the budget.
+4. Identify required categories.
+5. Search the actual product database.
+6. Check inventory.
+7. Check delivery availability.
+8. Compare prices and seller ratings.
+9. Generate a complete shopping plan.
+10. Suggest products that fit the budget.
+11. Display the estimated total.
+12. Explain alternative choices.
+13. Allow customers to replace individual products.
+14. Add the selected products to the cart.
+
+Other example missions:
+
+- Prepare a complete gaming setup under ₹50,000.
+- Select a college outfit collection under ₹5,000.
+- Plan a travel packing list under ₹10,000.
+- Create a home office setup under ₹20,000.
+- Prepare a wedding gift basket under ₹3,000.
+
+The AI must only recommend products that exist in the database and must use current product prices and inventory.
+
+## AI FEATURE 2: CONVERSATIONAL SHOPPING ASSISTANT
+
+Create a dedicated AI shopping assistant.
+
+Customers can ask:
+
+- Which smartphone is best under ₹20,000?
+- Compare these three laptops.
+- Suggest running shoes for beginners.
+- Which product has better warranty coverage?
+- Find a suitable gift for my friend.
+- Show alternatives to this product.
+- Which product is available for delivery to my PIN code?
+
+The assistant should:
+
+- Understand natural language.
+- Ask relevant follow-up questions.
+- Retrieve actual products.
+- Compare product specifications.
+- Explain its recommendations.
+- Display product cards.
+- Provide clickable product links.
+- Remember the current conversation context with user consent.
+- Understand the current cart when permitted.
+- Never fabricate stock availability, prices, reviews, or warranty details.
+
+Implement retrieval-augmented generation using actual catalogue and policy data.
+
+## AI FEATURE 3: AI VISUAL PRODUCT SEARCH
+
+Allow customers to upload a photograph of a product or use a supported camera interface.
+
+Examples:
+
+- Upload a photograph of a shoe to find similar shoes.
+- Upload a photograph of a dress to find similar clothing.
+- Upload a photograph of a bag to find alternatives.
+- Upload an image of furniture to discover similar furniture.
+
+AI should:
+
+1. Accept and validate an image.
+2. Extract visual features.
+3. Generate an image embedding.
+4. Search visually similar product embeddings.
+5. Apply category, price, and availability filters.
+6. Display ranked results.
+
+Use an open-source image embedding model such as CLIP where appropriate.
+
+## AI FEATURE 4: AI PRODUCT COMPARISON ENGINE
+
+Create an advanced comparison engine.
+
+Customers can choose up to four products.
+
+AI compares:
+
+- Price.
+- Specifications.
+- Build quality information from available sources.
+- Warranty.
+- Features.
+- Product materials.
+- Seller ratings.
+- Verified review themes.
+- Return policy.
+- Delivery estimates.
+- Value for money.
+
+Display:
+
+- Best budget choice.
+- Best overall match.
+- Best feature set.
+- Best warranty option.
+- Important disadvantages.
+- Category-specific comparison.
+
+Every conclusion must be explainable from retrieved data. Do not invent product specifications.
+
+## AI FEATURE 5: AI TRUST LENS
+
+Create an AI-based product trust and review intelligence system.
+
+Customers frequently struggle to understand hundreds of product reviews.
+
+Use AI/NLP to:
+
+- Summarize positive feedback.
+- Summarize negative feedback.
+- Identify frequently mentioned product problems.
+- Identify common quality complaints.
+- Extract durability-related feedback.
+- Analyze customer satisfaction trends.
+- Highlight recurring delivery complaints.
+- Identify unusual review patterns for moderation.
+
+Example:
+
+"Customers frequently appreciate the battery backup, but some verified purchasers report slow charging."
+
+Show review evidence and the number of relevant reviews.
+
+A suspicious-review detector should generate a moderation signal, not automatically declare a person or review fraudulent without sufficient evidence.
+
+## AI FEATURE 6: AI SMART FIT AND STYLE ASSISTANT
+
+Create a dedicated fashion shopping intelligence module.
+
+Features:
+
+- Personalized outfit suggestions.
+- Occasion-based clothing recommendations.
+- Colour coordination.
+- Style matching.
+- Budget-based outfit planning.
+- Size recommendation from available brand-specific size charts and optional customer measurements.
+- Similar clothing suggestions.
+- Complete outfit bundles.
+- Shoe and accessory matching.
+
+Example:
+
+"I need an outfit for a college farewell under ₹2,500."
+
+AI should create a complete outfit using available items, explain the combination, and calculate the total.
+
+Never claim that an AI size estimate guarantees a perfect fit.
+
+## AI FEATURE 7: AI PRODUCT COMPATIBILITY CHECKER
+
+Useful for electronics, appliances, and accessories.
+
+Examples:
+
+- Does this RAM support my laptop?
+- Is this charger compatible with this phone?
+- Will this SSD work with this motherboard?
+- Is this accessory compatible with my selected device?
+
+Compare structured specifications against manufacturer or seller-provided compatibility data.
+
+Display a clear compatibility result, missing information, and supporting specifications.
+
+Do not guess compatibility when required specifications are missing.
+
+## AI FEATURE 8: AI PRICE INTELLIGENCE
+
+Develop a price intelligence module.
+
+Features:
+
+- Historical platform price tracking.
+- Price drop alerts.
+- Desired-price alerts.
+- Price trend charts.
+- Sale recommendations.
+- Estimated purchase timing based on recorded data.
+- Price comparison across eligible sellers on the same platform.
+- Offer value calculation.
+
+Do not claim that a price is the lowest in the market unless verified against an appropriate external dataset.
+
+## AI FEATURE 9: AI SMART CART OPTIMIZER
+
+This should be another signature feature.
+
+A customer may add products from different sellers.
+
+The AI calculates:
+
+- Total product cost.
+- Shipping charges.
+- Estimated arrival dates.
+- Seller reliability information.
+- Available discounts.
+- Number of shipments.
+- Possible replacement products.
+
+It then suggests a better combination.
+
+Example:
+
+"Your current cart costs ₹4,500. A comparable combination can save ₹350, but one alternative product will arrive two days later."
+
+Provide selectable optimization goals:
+
+- Lowest total price.
+- Fastest delivery.
+- Fewest packages.
+- Best-rated sellers.
+- Balanced choice.
+
+The system must preserve the customer's original cart until the customer accepts an alternative.
+
+## AI FEATURE 10: AI SELLER PRODUCT CREATION ASSISTANT
+
+This feature helps sellers create product listings.
+
+Seller uploads a photograph or enters basic information.
+
+AI can generate:
+
+- Product title.
+- Product description.
+- Key features.
+- Bullet points.
+- Search keywords.
+- Suggested category.
+- Product attributes.
+- Alternative title suggestions.
+- Basic SEO metadata.
+
+Support multilingual listing assistance, including English, Hindi, and Odia where the selected model can handle them reliably.
+
+The seller must review and approve generated information before publishing.
+
+## AI FEATURE 11: AI INVENTORY AND SALES FORECASTING
+
+Use historical platform and seller sales data.
+
+Predict:
+
+- Potentially fast-selling products.
+- Low-stock risks.
+- Seasonal demand.
+- Expected product demand.
+- Sales trends.
+- Reorder suggestions.
+- Slow-moving inventory.
+
+Show prediction confidence and explain which historical information supports the forecast.
+
+For the initial implementation, use practical baseline forecasting models and compare their prediction errors rather than pretending that complex deep learning is automatically better.
+
+## AI FEATURE 12: AI DELIVERY INTELLIGENCE
+
+Develop an intelligent delivery management engine.
+
+Features:
+
+- Predicted delivery ETA.
+- Delivery priority calculation.
+- Suggested delivery partner assignment.
+- Route optimization.
+- Workload balancing.
+- Delivery delay detection.
+- Delivery failure risk signals.
+- Suggested alternative assignments.
+
+Consider delivery partner availability, delivery capacity, pickup location, customer location, and shipment deadline.
+
+Do not make an assignment decision without enforcing actual delivery rules and partner permissions.
+
+## AI FEATURE 13: AI CUSTOMER SUPPORT ASSISTANT
+
+Customers should be able to ask:
+
+- Where is my order?
+- How can I return my item?
+- What is the refund policy?
+- How can I cancel an order?
+- How do I contact the seller?
+- Why has my delivery been delayed?
+
+The support assistant should access only the relevant authenticated customer's orders and account data.
+
+Features:
+
+- Policy-based answers.
+- Order status lookup.
+- Return instruction guidance.
+- Support-ticket creation.
+- Complaint classification.
+- Automatic routing to appropriate support teams.
+- Human support escalation.
+
+Do not allow the assistant to independently issue refunds, change orders, or override permissions. Such operations must go through authorized backend workflows.
+
+## AI FEATURE 14: MULTILINGUAL VOICE SHOPPING
+
+Allow customers to use voice for supported shopping operations.
+
+Example:
+
+"Find a good Bluetooth headphone under two thousand rupees."
+
+Features:
+
+- Speech-to-text.
+- Voice product search.
+- Spoken product summaries.
+- Voice-based shopping assistance.
+- Multilingual interface support.
+
+Start with browser speech capabilities where available and offer a configurable local speech-recognition option.
+
+Provide text alternatives when microphone permission or speech recognition is unavailable.
+
+## AI FEATURE 15: PERSONALIZED AI HOMEPAGE
+
+Develop a dynamic homepage based on:
+
+- Browsing behaviour.
+- Search history.
+- Wishlist.
+- Purchase history.
+- Product preferences.
+- Budget preferences.
+- Recently viewed categories.
+- Seasonality.
+- Available discounts.
+
+Include sections such as:
+
+- Recommended for you.
+- Your interest collections.
+- Discover similar products.
+- Based on your browsing.
+- Smart deals.
+- Products from stores you follow.
+- Recently viewed.
+- New arrivals.
+
+Allow customers to control personalization and delete relevant activity history.
+
+## AI FEATURE 16: PRODUCT LIFECYCLE AND CIRCULAR SHOPPING
+
+This is another differentiating feature.
+
+After purchasing a product, the platform should help customers beyond the initial sale.
+
+Create:
+
+- Warranty reminders.
+- Product care recommendations.
+- Maintenance schedules.
+- Accessory recommendations.
+- Repair-service discovery.
+- Eligible refurbished-product discovery.
+- Resale and trade-in request workflows.
+- Product replacement reminders.
+
+For example, after purchasing a laptop, customers can receive maintenance reminders and discover compatible accessories.
+
+These features should use real partner or seller data when available, with clear labels for proposed or simulated integrations.
+
+# 6. ADDITIONAL DIFFERENTIATING FEATURES
+
+Create the following advanced modules.
+
+## A. Community Shopping Rooms
+
+Allow customers to:
+
+- Create private shopping rooms.
+- Invite friends or family.
+- Share products.
+- Compare products together.
+- Create collaborative wishlists.
+- Vote on products.
+- Discuss buying decisions.
+
+## B. Gift Intelligence
+
+Customers enter:
+
+- Recipient's age range.
+- Occasion.
+- Budget.
+- Interests.
+- Relationship.
+
+AI suggests gift options from available products.
+
+## C. Local Store Discovery
+
+Help customers find nearby sellers and products.
+
+Features:
+
+- Store discovery by PIN code or permitted location.
+- Local availability.
+- Store opening hours.
+- Local pickup where offered.
+- Local delivery options.
+- Seller distance display where appropriate.
+
+## D. Group Buying
+
+Allow users to join group buying campaigns.
+
+The campaign should define:
+
+- Minimum participants.
+- Discount conditions.
+- Campaign deadline.
+- Product quantity limits.
+- Actual final price.
+
+The backend must validate campaign completion and prevent users from receiving an invalid discounted order.
+
+## E. Live Shopping and Creator Collections
+
+Build a future-ready module for:
+
+- Seller live product presentations.
+- Shoppable product videos.
+- Creator product collections.
+- Curated collections.
+- Creator referral links.
+- Trackable affiliate commissions.
+
+Implement basic video/product collection management first. Real-time livestreaming can be a later phase with a dedicated media provider.
+
+# 7. UI/UX DESIGN REQUIREMENTS
+
+Create a premium, modern, professional interface.
+
+Do not copy Amazon, Flipkart, or Myntra.
+
+The website should have an original visual identity and be attractive enough for a professional portfolio demonstration.
+
+### Design direction
+
+- Premium commerce aesthetic.
+- Clean navigation.
+- Professional typography.
+- Excellent product photography.
+- Consistent spacing.
+- Smooth but subtle animations.
+- Modern product cards.
+- Attractive charts and dashboards.
+- Accessible colour contrast.
+- Responsive layouts.
+
+Use a consistent design system with reusable components.
+
+### Customer homepage
+
+The homepage should contain:
+
+1. Modern top navigation.
+2. Brand logo.
+3. Large intelligent search bar.
+4. AI Shopping Studio entry point.
+5. Category navigation.
+6. Promotional hero section.
+7. Personalized shopping sections.
+8. Trending products.
+9. Featured sellers.
+10. Best deals.
+11. Local store discovery.
+12. Fashion and style collections.
+13. Product recommendations.
+14. Trust Lens introduction.
+15. Recently viewed products.
+16. Newsletter and footer.
+
+### Important page routes
+
+Public/customer-facing pages:
+
+- `/`
+- `/search`
+- `/category/:slug`
+- `/product/:slug`
+- `/store/:slug`
+- `/ai-studio`
+- `/ai-assistant`
+- `/compare`
+- `/wishlist`
+- `/cart`
+- `/checkout`
+- `/orders`
+- `/orders/:id`
+- `/track-order/:id`
+- `/returns`
+- `/profile`
+- `/addresses`
+- `/notifications`
+- `/support`
+- `/community`
+- `/gift-finder`
+
+Seller pages:
+
+- `/seller/dashboard`
+- `/seller/products`
+- `/seller/products/create`
+- `/seller/inventory`
+- `/seller/orders`
+- `/seller/returns`
+- `/seller/promotions`
+- `/seller/analytics`
+- `/seller/finance`
+- `/seller/profile`
+
+Delivery pages:
+
+- `/delivery/dashboard`
+- `/delivery/jobs`
+- `/delivery/active`
+- `/delivery/history`
+- `/delivery/earnings`
+- `/delivery/profile`
+
+Admin pages:
+
+- `/admin/dashboard`
+- `/admin/users`
+- `/admin/sellers`
+- `/admin/delivery-partners`
+- `/admin/products`
+- `/admin/categories`
+- `/admin/orders`
+- `/admin/returns`
+- `/admin/payments`
+- `/admin/settlements`
+- `/admin/commissions`
+- `/admin/promotions`
+- `/admin/analytics`
+- `/admin/support`
+- `/admin/settings`
+- `/admin/audit-logs`
+
+Protect all private routes through backend authorization, not frontend checks alone.
+
+### Responsive requirements
+
+The application must work on:
+
+- Desktop computers.
+- Laptops.
+- Tablets.
+- Android mobile devices.
+- iPhones.
+
+Build a polished mobile experience. The delivery partner interface should be mobile-first.
+
+# 8. TECHNOLOGY STACK
+
+Use the MERN stack as the core technology.
+
+## Frontend
+
+- React.
+- Vite.
+- TypeScript.
+- Tailwind CSS.
+- Reusable component system.
+- React Router.
+- TanStack Query for server-state management.
+- Zustand or Redux Toolkit for appropriate application state.
+- React Hook Form.
+- Zod validation.
+- Socket.IO client.
+- Recharts for dashboards.
+- Leaflet or another configurable mapping solution.
+
+Use a consistent component library such as shadcn/ui where useful.
+
+## Backend
+
+- Node.js.
+- Express.js.
+- TypeScript.
+- REST API architecture.
+- Mongoose.
+- JWT-based authentication with secure refresh-session handling.
+- Socket.IO.
+- Zod or equivalent request validation.
+- Centralized error handling.
+- Role-based access control.
+- Rate limiting.
+- Security middleware.
+
+Start with a well-structured modular monolith. Do not create unnecessary microservices for every feature.
+
+## Database
+
+Use MongoDB Atlas.
+
+Use Mongoose schemas for:
+
+- Users.
+- Seller profiles.
+- Delivery profiles.
+- Stores.
+- Categories.
+- Products.
+- Product variants.
+- Inventory.
+- Warehouses.
+- Addresses.
+- Carts.
+- Wishlists.
+- Comparisons.
+- Coupons.
+- Orders.
+- Vendor suborders.
+- Payments.
+- Refunds.
+- Returns.
+- Shipments.
+- Delivery tasks.
+- Reviews.
+- Questions.
+- Conversations.
+- Messages.
+- Notifications.
+- Support tickets.
+- AI interactions.
+- Product price history.
+- Seller settlements.
+- Audit logs.
+
+Create appropriate indexes for search, filtering, unique identifiers, geospatial operations, and frequently queried fields.
+
+Use transactions where necessary to protect critical operations such as inventory reservation and order creation.
+
+## Python AI SERVICE
+
+Use Python 3.10 for AI/ML components where needed.
+
+Use FastAPI with a version explicitly compatible with Python 3.10. Pin tested dependencies rather than blindly installing whatever latest version is available.
+
+Recommended technologies:
+
+- Python 3.10.
+- FastAPI.
+- Uvicorn.
+- Pydantic.
+- NumPy.
+- Pandas.
+- Scikit-learn.
+- PyTorch where needed.
+- Sentence Transformers.
+- Transformers.
+- Pillow.
+- OpenCV where needed.
+- CLIP-compatible image embeddings.
+- Local speech-recognition tools where appropriate.
+
+AI operations can include:
+
+- Semantic product search.
+- Text embeddings.
+- Image embeddings.
+- Recommendations.
+- Review summarization.
+- Review classification.
+- Demand prediction.
+- Delivery ETA estimation.
+- Product attribute extraction.
+
+MongoDB Atlas Vector Search may be used for semantic retrieval and hybrid search when the selected Atlas deployment supports it.
+
+### AI provider strategy
+
+Do not make the platform dependent on paid AI APIs.
+
+Prefer open-source and locally runnable models.
+
+Use an adapter architecture so different local models can be switched without rewriting application logic.
+
+If a suitable local LLM is unavailable:
+
+- Use actual catalogue retrieval.
+- Use deterministic recommendation algorithms.
+- Use rule-based comparisons.
+- Use statistical forecasting.
+- Display a clear fallback response.
+
+Do not return fake AI-generated answers.
+
+# 9. APPLICATION ARCHITECTURE
+
+Recommended structure:
+
+```text
+mosaicmarket-ai/
+│
+├── apps/
+│   ├── frontend/
+│   │   ├── public/
+│   │   └── src/
+│   │       ├── assets/
+│   │       ├── components/
+│   │       ├── layouts/
+│   │       ├── pages/
+│   │       ├── routes/
+│   │       ├── hooks/
+│   │       ├── services/
+│   │       ├── store/
+│   │       ├── contexts/
+│   │       ├── utils/
+│   │       ├── types/
+│   │       └── styles/
+│   │
+│   ├── backend/
+│   │   └── src/
+│   │       ├── config/
+│   │       ├── models/
+│   │       ├── controllers/
+│   │       ├── routes/
+│   │       ├── services/
+│   │       ├── middleware/
+│   │       ├── validators/
+│   │       ├── sockets/
+│   │       ├── jobs/
+│   │       ├── utils/
+│   │       └── app.ts
+│   │
+│   └── ai-service/
+│       ├── app/
+│       │   ├── api/
+│       │   ├── models/
+│       │   ├── services/
+│       │   ├── embeddings/
+│       │   ├── recommendations/
+│       │   ├── forecasting/
+│       │   ├── schemas/
+│       │   └── main.py
+│       ├── tests/
+│       └── requirements.txt
+│
+├── packages/
+│   └── shared/
+│
+├── infrastructure/
+│   ├── docker/
+│   └── deployment/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── api-documentation.md
+│   ├── database-design.md
+│   ├── ai-documentation.md
+│   └── deployment-guide.md
+│
+├── tests/
+├── .env.example
+├── .gitignore
+├── package.json
+├── docker-compose.yml
+└── README.md
+```
+
+Adapt the structure if implementation requirements justify it, but preserve clear separation between frontend, backend, and AI services.
+
+# 10. DATABASE AND BUSINESS LOGIC
+
+Design a proper multi-vendor database structure.
+
+Important requirements:
+
+### User identity
+
+A user should have a secure identity and role. Enforce role permissions on every protected backend endpoint.
+
+### Product ownership
+
+Every seller-owned product must contain a seller/store reference.
+
+Products should support variants, SKUs, images, categories, specifications, and inventory.
+
+### Multi-vendor order processing
+
+When a customer purchases items from several sellers:
+
+- Create one parent customer order.
+- Create separate seller-specific suborders.
+- Keep individual seller fulfilment statuses.
+- Create appropriate shipment records.
+- Maintain a combined customer order view.
+- Calculate platform commissions correctly.
+- Track each seller's financial ledger.
+
+Do not treat an entire multi-vendor purchase as a single seller's shipment.
+
+### Inventory accuracy
+
+Prevent overselling.
+
+Reserve stock during checkout using an appropriate expiration mechanism.
+
+Confirm stock deductions when the order is successfully created according to the payment flow.
+
+Release expired or failed reservations.
+
+### Payment correctness
+
+Maintain separate records for:
+
+- Payment initiation.
+- Payment verification.
+- Payment capture or authorization status.
+- Payment failure.
+- Refund.
+- COD collection.
+- Settlement.
+
+Verify payment-provider webhook signatures.
+
+Use idempotency so repeated payment notifications cannot create duplicate orders, refunds, or financial entries.
+
+### Seller settlement
+
+Maintain an auditable financial ledger for:
+
+- Order value.
+- Commission.
+- Shipping fees.
+- Refunds.
+- Seller payable balance.
+- Settlement transactions.
+
+# 11. BACKEND API DESIGN
+
+Create versioned REST APIs.
+
+Example endpoint groups:
+
+```text
+/api/v1/auth
+/api/v1/users
+/api/v1/categories
+/api/v1/products
+/api/v1/search
+/api/v1/stores
+/api/v1/sellers
+/api/v1/inventory
+/api/v1/cart
+/api/v1/wishlist
+/api/v1/compare
+/api/v1/coupons
+/api/v1/checkout
+/api/v1/payments
+/api/v1/orders
+/api/v1/returns
+/api/v1/refunds
+/api/v1/reviews
+/api/v1/notifications
+/api/v1/delivery
+/api/v1/support
+/api/v1/ai
+/api/v1/admin
+/api/v1/analytics
+```
+
+Create the necessary CRUD operations, validations, pagination, sorting, filtering, authorization, and error handling.
+
+Generate API documentation using OpenAPI/Swagger.
+
+All critical business rules must execute on the backend.
+
+# 12. SECURITY AND DATA PROTECTION
+
+Treat security as a core development requirement.
+
+Implement:
+
+- Password hashing using Argon2id or a properly configured bcrypt implementation.
+- Secure authentication.
+- Refresh-token rotation and revocation.
+- HTTP-only secure cookies where appropriate.
+- CSRF protection where cookie authentication is used.
+- Role-based access control.
+- Request validation.
+- File upload validation.
+- Rate limiting.
+- Protection against NoSQL injection.
+- XSS protection.
+- Secure CORS configuration.
+- Security headers.
+- Environment-variable secrets.
+- Access logging.
+- Audit logging.
+- Sensitive-information redaction.
+- Payment webhook signature verification.
+- Secure database access.
+- Error messages that do not disclose secrets.
+
+Do not store payment card information.
+
+Collect only the identity and business-verification information that the platform genuinely needs. Protect sensitive seller and delivery verification documents using private storage and restricted access.
+
+Never allow an AI model to bypass authentication, access unrelated customer accounts, or execute arbitrary administrative actions.
+
+# 13. NOTIFICATIONS AND REAL-TIME SYSTEM
+
+Use Socket.IO and/or a reliable notification-job system where appropriate.
+
+Implement:
+
+- New order notifications.
+- Payment confirmation.
+- Order status changes.
+- Seller order notifications.
+- Delivery assignment notifications.
+- Delivery tracking updates.
+- Return and refund updates.
+- Product back-in-stock notifications.
+- Price-drop notifications.
+- Promotional notifications.
+- Admin announcements.
+- Support ticket updates.
+
+Support in-app notifications first, with optional email, SMS, and push notification adapters.
+
+# 14. SEARCH, FILTERING AND RECOMMENDATION ENGINE
+
+Create both conventional and AI-powered search.
+
+Conventional search should support:
+
+- Product names.
+- Brands.
+- Categories.
+- Specifications.
+- Seller names.
+- Price.
+- Ratings.
+- Availability.
+- Variants.
+- Sort order.
+
+Advanced search should support:
+
+- Semantic queries.
+- Synonyms.
+- Typo-tolerant matching.
+- Product intent.
+- Similarity search.
+- Visual similarity.
+- Hybrid ranking.
+
+The recommendation engine should combine practical signals such as:
+
+- Product category.
+- Customer interest.
+- Purchase history.
+- Product similarity.
+- Availability.
+- Product quality signals.
+- Seller performance.
+- Price preferences.
+
+Use a transparent recommendation scoring strategy and prevent unavailable products from being recommended as purchasable.
+
+# 15. PAYMENT, SHIPPING AND EXTERNAL SERVICES
+
+Build provider adapters.
+
+### Payment
+
+Use Razorpay test mode for initial integration where appropriate.
+
+Create a separate development payment simulator that cannot be enabled in production.
+
+Payment status must be confirmed by secure backend verification. Do not trust a frontend success page.
+
+### Shipping
+
+Create a shipping adapter capable of integrating with external logistics providers later.
+
+Support:
+
+- Shipping rate calculation.
+- PIN code serviceability.
+- Pickup scheduling.
+- Shipment labels.
+- Tracking numbers.
+- Delivery updates.
+
+Do not claim an external logistics integration is live until the provider is actually connected.
+
+### Maps
+
+Provide a mapping adapter for:
+
+- Pickup location.
+- Delivery location.
+- Route display.
+- Delivery tracking.
+- Distance estimation.
+
+Use suitable open map data and routing options where possible, respecting their usage policies.
+
+### File storage
+
+Use local file storage for development.
+
+Design an adapter for secure object storage in production.
+
+Images and files must be validated, size-limited, and served securely.
+
+# 16. ANALYTICS AND REPORTING
+
+Build useful analytical dashboards.
+
+Customer analytics:
+
+- Purchase history.
+- Spending summaries.
+- Category preferences.
+
+Seller analytics:
+
+- Daily and monthly sales.
+- Revenue and commission.
+- Conversion performance.
+- Product performance.
+- Inventory turnover.
+- Return percentage.
+- Customer ratings.
+
+Admin analytics:
+
+- GMV.
+- Net platform revenue.
+- Number of active customers.
+- Seller growth.
+- Order growth.
+- Category performance.
+- Product performance.
+- Cancellation rate.
+- Return rate.
+- Delivery performance.
+- Payment performance.
+- AI recommendation performance.
+
+Clearly differentiate gross sales from platform revenue and seller payouts.
+
+# 17. TESTING AND QUALITY ASSURANCE
+
+Write actual tests.
+
+### Backend tests
+
+- Authentication.
+- Authorization.
+- Product creation.
+- Inventory.
+- Cart.
+- Checkout.
+- Payment verification.
+- Order creation.
+- Returns.
+- Refunds.
+- Seller workflows.
+- Delivery workflows.
+- Admin permissions.
+- AI endpoint validation.
+
+### Frontend tests
+
+- Navigation.
+- Forms.
+- Authentication.
+- Product search.
+- Product details.
+- Cart.
+- Checkout.
+- Dashboard actions.
+- Role-based screens.
+- Responsive layouts.
+
+### End-to-end tests
+
+Use Playwright or an equivalent test framework.
+
+Test the entire lifecycle:
+
+1. Seller registers.
+2. Admin approves seller.
+3. Seller creates and publishes a product.
+4. Customer discovers the product.
+5. Customer adds the product to the cart.
+6. Customer checks out.
+7. Payment is verified in the test environment.
+8. Seller receives and processes the order.
+9. Delivery partner receives the shipment assignment.
+10. Delivery partner collects the package.
+11. Customer tracks the delivery.
+12. Delivery is completed using verification.
+13. Seller's earnings are updated.
+14. Customer can submit a review.
+15. Customer can request a return when eligible.
+16. Admin can manage an eligible refund.
+
+Also test unauthorized actions, duplicate payment notifications, failed payments, insufficient inventory, and expired stock reservations.
+
+# 18. PERFORMANCE AND PRODUCTION READINESS
+
+Optimize for:
+
+- Fast initial page loading.
+- Lazy loading.
+- Image optimization.
+- API response efficiency.
+- Database indexing.
+- Pagination.
+- Caching.
+- Background jobs.
+- Efficient search.
+- Responsive design.
+- Graceful AI-service failure.
+- Logging and error monitoring.
+
+Do not load the entire product catalogue into the browser.
+
+Support empty, loading, success, and error states on every major screen.
+
+# 19. IMPLEMENTATION ROADMAP
+
+Develop in the following order. Do not attempt to build all features as disconnected screens.
+
+## PHASE 1 — Project foundation
+
+- Create monorepo structure.
+- Configure React, Vite, TypeScript.
+- Configure Node.js, Express, and TypeScript.
+- Configure MongoDB Atlas.
+- Create environment files.
+- Create reusable UI components.
+- Configure frontend routing.
+- Configure backend routing.
+- Create health-check endpoints.
+- Create initial README.
+- Configure formatting, linting, and tests.
+
+## PHASE 2 — Authentication and authorization
+
+- Registration.
+- Login.
+- Logout.
+- Password reset.
+- Session handling.
+- User roles.
+- Route protection.
+- Backend RBAC middleware.
+- Seed demo accounts.
+
+## PHASE 3 — Marketplace and product catalogue
+
+- Categories.
+- Stores.
+- Seller onboarding.
+- Seller dashboard.
+- Product creation.
+- Product variants.
+- Product images.
+- Product approval.
+- Inventory.
+- Product search.
+- Product detail pages.
+
+## PHASE 4 — Customer shopping
+
+- Customer homepage.
+- Category browsing.
+- Search.
+- Filters.
+- Sorting.
+- Wishlist.
+- Product comparison.
+- Recently viewed products.
+- Cart.
+- Coupons.
+- Checkout.
+
+## PHASE 5 — Orders and payments
+
+- Payment adapter.
+- Test payment integration.
+- COD workflow.
+- Payment verification.
+- Multi-vendor orders.
+- Seller suborders.
+- Inventory reservation.
+- Invoice generation.
+- Cancellation.
+- Returns.
+- Refund management.
+
+## PHASE 6 — Delivery management
+
+- Delivery partner registration.
+- Admin approval.
+- Delivery dashboard.
+- Assignment system.
+- Pickup management.
+- Shipment tracking.
+- Live delivery updates.
+- OTP verification.
+- Delivery history.
+- Earnings.
+
+## PHASE 7 — Complete admin panel
+
+- Admin dashboard.
+- Customer management.
+- Seller management.
+- Delivery partner management.
+- Product moderation.
+- Order management.
+- Finance.
+- Commission.
+- Settlement.
+- Promotions.
+- Analytics.
+- Audit logs.
+
+## PHASE 8 — AI integration
+
+Develop AI features in this order:
+
+1. AI product search.
+2. Semantic search.
+3. Conversational shopping assistant.
+4. AI product recommendations.
+5. AI Mission Shopping Studio.
+6. AI product comparison.
+7. AI Trust Lens.
+8. AI visual search.
+9. AI seller listing assistant.
+10. Smart Cart Optimizer.
+11. Smart Fit and Style Assistant.
+12. Product Compatibility Checker.
+13. Price Intelligence.
+14. Inventory Forecasting.
+15. AI Delivery Intelligence.
+16. Customer Support Assistant.
+17. Multilingual Voice Shopping.
+18. Product Lifecycle Assistant.
+
+For each AI module, implement the actual data flow, service integration, validation, loading/error states, and tests.
+
+## PHASE 9 — Advanced modules
+
+- Community Shopping Rooms.
+- Group Buying.
+- Gift Intelligence.
+- Local Store Discovery.
+- Loyalty.
+- Referrals.
+- Creator Collections.
+- Live Shopping foundations.
+- Repair and resale workflows.
+
+## PHASE 10 — Final optimization
+
+- Security review.
+- API tests.
+- Frontend tests.
+- End-to-end tests.
+- Performance optimization.
+- Mobile responsiveness.
+- Error handling.
+- Deployment configuration.
+- Documentation.
+- Demo data.
+- Final full-system testing.
+
+# 20. REQUIRED PROJECT DELIVERABLES
+
+At completion, provide:
+
+1. Full working frontend.
+2. Full working backend.
+3. MongoDB database integration.
+4. Customer experience.
+5. Seller experience.
+6. Delivery partner experience.
+7. Admin experience.
+8. AI service.
+9. AI feature implementations.
+10. Payment integration in test mode.
+11. Notification system.
+12. Search system.
+13. Role-based authorization.
+14. Responsive UI.
+15. Seed scripts.
+16. API documentation.
+17. Database documentation.
+18. Architecture documentation.
+19. AI model and implementation documentation.
+20. Testing documentation.
+21. `.env.example`.
+22. Complete README.
+23. Docker configuration where appropriate.
+24. Deployment guide.
+
+The README must contain exact commands to install dependencies, configure the environment, seed the database, start each service, run tests, and troubleshoot common problems.
+
+Create separate demo accounts for each role in the development environment, with clearly documented demo credentials. Never deploy demo credentials to production.
+
+# 21. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when all four roles can independently use their respective panels and the core business workflows operate end to end.
+
+The following scenarios must work:
+
+**Scenario 1: Seller**
+
+A shop owner can register, receive approval, create a store, add products, update stock, receive orders, process those orders, and view financial reports.
+
+**Scenario 2: Customer**
+
+A customer can register, find products, compare products, use AI shopping features, add products from multiple sellers to a cart, purchase them, track the order, and manage returns.
+
+**Scenario 3: Delivery partner**
+
+A delivery partner can register, receive approval, get an assignment, collect packages, update delivery progress, verify delivery, and view earnings.
+
+**Scenario 4: Admin**
+
+An administrator can manage users, sellers, products, orders, payments, commissions, settlements, delivery partners, complaints, and platform configuration.
+
+**Scenario 5: AI**
+
+The AI Mission Shopping Studio must use actual product data to generate a budget-aware shopping plan.
+
+The AI Trust Lens must summarize actual reviews.
+
+The semantic and visual search features must retrieve actual products.
+
+The AI Seller Assistant must create editable product-listing suggestions.
+
+The Smart Cart Optimizer must calculate actual prices and delivery conditions.
+
+The forecasting and delivery AI modules must use meaningful data and expose their assumptions.
+
+All critical operations must be validated by the backend.
+
+# 22. MOST IMPORTANT FINAL INSTRUCTION
+
+Build MosaicMarket AI as a complete, integrated, advanced e-commerce platform, not a basic college project or a simple Amazon clone.
+
+Give special attention to:
+
+- Original and premium UI/UX.
+- Complete multi-vendor architecture.
+- Four genuinely different role-based panels.
+- Real backend and database integration.
+- Correct payment, order, and inventory workflows.
+- Intelligent and useful AI features.
+- Strong security.
+- Responsive mobile experience.
+- Actual testing and documentation.
+
+Prioritize functional implementation over decorative screens.
+
+Do not remove features simply because the project is large. Implement them in phases, maintain a working application throughout development, and clearly document any external service that requires credentials or any feature that is still awaiting a real integration.
+
+At the end, provide:
+
+1. What has been completed.
+2. What is working.
+3. What external credentials are required.
+4. How to run the frontend, backend, and AI service.
+5. Demo login details.
+6. Test results.
+7. Any remaining limitations.
+
+**Start by inspecting the project environment, creating the architecture and foundation, and then continue implementing the complete application phase by phase.**

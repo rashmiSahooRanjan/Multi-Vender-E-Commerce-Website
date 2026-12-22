@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+apps/ai-service/.venv/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Uploads & runtime data
+apps/backend/uploads/*
+!apps/backend/uploads/.gitkeep
+*.log
+npm-debug.log*
+
+# Testing artifacts
+playwright-report/
+test-results/
+.pytest_cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,37 @@
+{
+  "name": "mosaicmarket-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MosaicMarket AI - Next-Generation AI-Powered Multi-Vendor E-Commerce Ecosystem",
+  "workspaces": [
+    "packages/*",
+    "apps/backend",
+    "apps/frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"API,WEB\" -c \"teal,indigo\" \"npm run dev --workspace=@mosaicmarket/backend\" \"npm run dev --workspace=@mosaicmarket/frontend\"",
+    "dev:all": "concurrently -n \"API,WEB,AI\" -c \"teal,indigo,amber\" \"npm run dev --workspace=@mosaicmarket/backend\" \"npm run dev --workspace=@mosaicmarket/frontend\" \"npm run dev:ai\"",
+    "dev:backend": "npm run dev --workspace=@mosaicmarket/backend",
+    "dev:frontend": "npm run dev --workspace=@mosaicmarket/frontend",
+    "dev:ai": "cd apps/ai-service && py -3.10 -m uvicorn app.main:app --reload --port 8000",
+    "build": "npm run build --workspace=@mosaicmarket/shared && npm run build --workspace=@mosaicmarket/backend && npm run build --workspace=@mosaicmarket/frontend",
+    "build:shared": "npm run build --workspace=@mosaicmarket/shared",
+    "build:backend": "npm run build --workspace=@mosaicmarket/backend",
+    "build:frontend": "npm run build --workspace=@mosaicmarket/frontend",
+    "start": "npm run start --workspace=@mosaicmarket/backend",
+    "seed": "npm run seed --workspace=@mosaicmarket/backend",
+    "test": "npm run test --workspace=@mosaicmarket/backend && npm run test --workspace=@mosaicmarket/frontend",
+    "test:backend": "npm run test --workspace=@mosaicmarket/backend",
+    "test:frontend": "npm run test --workspace=@mosaicmarket/frontend",
+    "test:ai": "cd apps/ai-service && py -3.10 -m pytest -q",
+    "typecheck": "npm run build --workspace=@mosaicmarket/shared && npm run typecheck --workspace=@mosaicmarket/backend && npm run typecheck --workspace=@mosaicmarket/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

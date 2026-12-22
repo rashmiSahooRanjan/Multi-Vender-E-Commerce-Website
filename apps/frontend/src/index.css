@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: #f7f5f0;
+    color: #0a0a0c;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Explicit color utilities so dark surfaces & typography work immediately in ALL dev servers */
+@layer utilities {
+  .bg-obsidian {
+    background-color: #0a0a0c !important;
+  }
+  .bg-obsidian\/95 {
+    background-color: rgba(10, 10, 12, 0.95) !important;
+  }
+  .bg-obsidian\/90 {
+    background-color: rgba(10, 10, 12, 0.9) !important;
+  }
+  .bg-obsidian\/85 {
+    background-color: rgba(10, 10, 12, 0.85) !important;
+  }
+  .text-obsidian {
+    color: #0a0a0c !important;
+  }
+  .border-obsidian {
+    border-color: #0a0a0c !important;
+  }
+  .hover\:bg-obsidian:hover {
+    background-color: #0a0a0c !important;
+  }
+  .hover\:text-obsidian:hover {
+    color: #0a0a0c !important;
+  }
+  .hover\:border-obsidian:hover {
+    border-color: #0a0a0c !important;
+  }
+  .bg-canvas {
+    background-color: #f7f5f0;
+  }
+  .bg-canvas\/50 {
+    background-color: rgba(247, 245, 240, 0.5);
+  }
+  .text-ink {
+    color: #0e1116;
+  }
+  .bg-ink {
+    background-color: #0e1116;
+  }
+  .border-ink {
+    border-color: #0e1116;
+  }
+  .ring-canvas {
+    --tw-ring-color: #f7f5f0;
+  }
+  .from-obsidian\/85 {
+    --tw-gradient-from: rgba(10, 10, 12, 0.88) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(10, 10, 12, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+  .via-obsidian\/20 {
+    --tw-gradient-to: rgba(10, 10, 12, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), rgba(10, 10, 12, 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .glass-nav {
+    background: rgba(247, 245, 240, 0.9);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  .glass-dark {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mosaic-gradient {
+    background: linear-gradient(135deg, #042f2e 0%, #065f46 42%, #1e1b4b 100%);
+  }
+  .obsidian-aurora {
+    background:
+      radial-gradient(ellipse 65% 55% at 15% 15%, rgba(16, 185, 129, 0.26), transparent 60%),
+      radial-gradient(ellipse 55% 50% at 88% 20%, rgba(99, 102, 241, 0.24), transparent 60%),
+      radial-gradient(ellipse 45% 40% at 75% 88%, rgba(245, 158, 11, 0.16), transparent 65%),
+      #0a0a0c;
+  }
+  .text-gradient-ai {
+    background: linear-gradient(95deg, #34d399 0%, #a5b4fc 55%, #fcd34d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ai-chip {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(79, 70, 229, 0.12));
+    border: 1px solid rgba(79, 70, 229, 0.25);
+  }
+  .animate-marquee {
+    animation: mm-marquee 32s linear infinite;
+  }
+  .animate-float {
+    animation: mm-float 5s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: mm-float 6s ease-in-out 1.4s infinite;
+  }
+  .animate-fade-up {
+    animation: mm-fade-up 0.5s ease-out both;
+  }
+}
+
+@keyframes mm-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes mm-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes mm-fade-up {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
