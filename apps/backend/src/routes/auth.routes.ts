@@ -13,7 +13,7 @@ import {
 } from '../models/index.js';
 import { env } from '../config/env.js';
 import { authenticate } from '../middleware/auth.js';
-import { uploadImage } from '../middleware/upload.js';
+import { saveFileToDb, uploadImage } from '../middleware/upload.js';
 import { validateBody } from '../middleware/validate.js';
 import { Errors } from '../utils/errors.js';
 import { sendSuccess } from '../utils/response.js';
@@ -338,7 +338,7 @@ router.get('/me', authenticate, async (req, res, next) => {
 router.post('/avatar', authenticate, uploadImage.single('avatar'), async (req, res, next) => {
   try {
     if (!req.file) throw Errors.badRequest('Please select a profile photo image');
-    const avatarUrl = `/uploads/${req.file.filename}`;
+    const avatarUrl = await saveFileToDb(req.file);
     await User.findByIdAndUpdate(req.user!.id, { $set: { avatar: avatarUrl } });
     return sendSuccess(res, { avatar: avatarUrl }, 200, 'Profile photo uploaded');
   } catch (err) {

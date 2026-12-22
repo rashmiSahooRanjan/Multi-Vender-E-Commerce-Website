@@ -12,6 +12,7 @@ import { getDbStatus } from './config/database.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { getAiServiceHealth } from './services/ai.service.js';
 import { emitDataChanged } from './services/socket.service.js';
+import { UploadedAsset } from './models/index.js';
 
 import authRoutes from './routes/auth.routes.js';
 import catalogRoutes from './routes/catalog.routes.js';
@@ -65,8 +66,23 @@ export function createApp() {
     );
   }
 
-  // Static uploads
+  // Static uploads (local cache) with persistent MongoDB fallback for Render free tier
   app.use('/uploads', express.static(env.UPLOAD_DIR));
+  app.get('/uploads/:filename', async (req, res, next) => {
+    try {
+      const safeName = path.basename(String(req.params.filename || ''));
+      if (!safeName) return res.status(404).end();
+      const asset = await UploadedAsset.findOne({ filename: safeName }).lean();
+      if (!asset || !asset.data) return res.status(404).end();
+      const raw = asset.data as unknown as Buffer | { buffer: Uint8Array };
+      const buf = Buffer.isBuffer(raw) ? raw : Buffer.from(raw.buffer);
+      res.setHeader('Content-Type', asset.contentType || 'image/jpeg');
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(buf);
+    } catch (err) {
+      return next(err);
+    }
+  });
 
   // Health check
   app.get('/api/v1/health', async (_req, res) => {

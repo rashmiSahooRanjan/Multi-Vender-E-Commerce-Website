@@ -22,7 +22,7 @@ import {
   Wishlist,
 } from '../models/index.js';
 import { authenticate, requireSeller } from '../middleware/auth.js';
-import { uploadImage } from '../middleware/upload.js';
+import { saveFileToDb, uploadImage } from '../middleware/upload.js';
 import { Errors } from '../utils/errors.js';
 import { sendSuccess } from '../utils/response.js';
 import { generateCode } from '../utils/jwt.js';
@@ -109,11 +109,11 @@ router.get('/products', async (req, res, next) => {
   }
 });
 
-router.post('/upload-images', uploadImage.array('images', 6), (req, res, next) => {
+router.post('/upload-images', uploadImage.array('images', 6), async (req, res, next) => {
   try {
     const files = (req.files as Express.Multer.File[]) || [];
     if (!files.length) throw Errors.badRequest('Please select at least one image file');
-    const urls = files.map((f) => `/uploads/${f.filename}`);
+    const urls = await Promise.all(files.map((f) => saveFileToDb(f)));
     return sendSuccess(res, { urls }, 201, `${urls.length} image(s) uploaded`);
   } catch (err) {
     next(err);
