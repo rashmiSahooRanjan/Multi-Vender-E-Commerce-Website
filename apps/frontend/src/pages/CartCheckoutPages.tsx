@@ -356,6 +356,90 @@ export function CheckoutPage() {
     queryFn: async () => (await api.get('/cart')).data.data,
   });
 
+  const { data: payConfig } = useQuery({
+    queryKey: ['payment-config'],
+    queryFn: async () => (await api.get('/payments/config')).data.data,
+  });
+
+  const loadRazorpaySdk = () =>
+    new Promise<boolean>((resolve) => {
+      if ((window as any).Razorpay) return resolve(true);
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.async = true;
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+
+  const openRazorpayModal = async (order: any, paymentIntent: any) => {
+    const ok = await loadRazorpaySdk();
+    if (!ok || !(window as any).Razorpay) {
+      await api.post('/payments/cancel', { orderId: order._id, reason: 'Razorpay SDK failed to load' }).catch(() => {});
+      throw new Error('Could not load Razorpay Checkout. Check your internet connection or ad-blocker.');
+    }
+
+    return new Promise<boolean>((resolve, reject) => {
+      let settled = false;
+      const rzp = new (window as any).Razorpay({
+        key: paymentIntent.keyId,
+        amount: paymentIntent.amount,
+        currency: paymentIntent.currency || 'INR',
+        name: 'SahooMart AI',
+        description: `Order ${order.orderNumber}`,
+        order_id: paymentIntent.providerOrderId,
+        prefill: {
+          name: addr.fullName || user?.name || '',
+          email: user?.email || '',
+          contact: addr.phone || user?.phone || '',
+        },
+        notes: {
+          orderNumber: order.orderNumber,
+          paymentMethod,
+        },
+        theme: { color: '#059669' },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          settled = true;
+          try {
+            await api.post('/payments/verify', {
+              orderId: order._id,
+              providerOrderId: response.razorpay_order_id,
+              providerPaymentId: response.razorpay_payment_id,
+              signature: response.razorpay_signature,
+            });
+            resolve(true);
+          } catch (err) {
+            reject(err);
+          }
+        },
+        modal: {
+          ondismiss: async () => {
+            if (settled) return;
+            settled = true;
+            await api
+              .post('/payments/cancel', { orderId: order._id, reason: 'Customer closed Razorpay checkout' })
+              .catch(() => {});
+            resolve(false);
+          },
+        },
+      });
+
+      rzp.on('payment.failed', async (failure: { error?: { description?: string } }) => {
+        if (settled) return;
+        settled = true;
+        const msg = failure?.error?.description || 'Payment failed at Razorpay';
+        await api.post('/payments/cancel', { orderId: order._id, reason: msg }).catch(() => {});
+        reject(new Error(msg));
+      });
+
+      rzp.open();
+    });
+  };
+
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -371,12 +455,21 @@ export function CheckoutPage() {
       const { order, paymentIntent } = res.data.data;
 
       if (paymentMethod !== 'cod') {
-        // Verify via backend payment adapter (Razorpay test or guarded Dev Simulator)
-        await api.post('/payments/verify', {
-          orderId: order._id,
-          providerOrderId: paymentIntent.providerOrderId,
-          providerPaymentId: `SIM_PAY_${Date.now()}`,
-        });
+        if (paymentIntent.provider === 'razorpay' && paymentIntent.keyId) {
+          const paid = await openRazorpayModal(order, paymentIntent);
+          if (!paid) {
+            qc.invalidateQueries({ queryKey: ['orders'] });
+            pushToast('Payment cancelled — no charge was made.', 'info');
+            return;
+          }
+        } else {
+          // Guarded simulator fallback (only when PAYMENT_PROVIDER=simulator)
+          await api.post('/payments/verify', {
+            orderId: order._id,
+            providerOrderId: paymentIntent.providerOrderId,
+            providerPaymentId: `SIM_PAY_${Date.now()}`,
+          });
+        }
       }
 
       setItemCount(0);
@@ -433,7 +526,13 @@ export function CheckoutPage() {
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-ink">2. Payment Method</h2>
-              <Badge variant="amber">Test / Simulator Mode</Badge>
+              <Badge variant={payConfig?.razorpayEnabled ? 'emerald' : 'amber'}>
+                {payConfig?.razorpayEnabled
+                  ? payConfig.mode === 'live'
+                    ? 'Razorpay Live Secure'
+                    : 'Razorpay Test Gateway'
+                  : 'Test / Simulator Mode'}
+              </Badge>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {[
@@ -471,7 +570,12 @@ export function CheckoutPage() {
               <span className="font-mono">{formatINR(cart?.summary?.total || 0)}</span>
             </div>
             <Button type="submit" loading={loading} variant="secondary" size="lg" className="w-full">
-              <CheckCircle2 className="w-4 h-4" /> Confirm & Place Order
+              <CheckCircle2 className="w-4 h-4" />{' '}
+              {paymentMethod === 'cod'
+                ? 'Confirm & Place Order (COD)'
+                : payConfig?.razorpayEnabled
+                ? `Pay ${formatINR(cart?.summary?.total || 0)} with Razorpay`
+                : 'Confirm & Place Order'}
             </Button>
           </div>
         </div>

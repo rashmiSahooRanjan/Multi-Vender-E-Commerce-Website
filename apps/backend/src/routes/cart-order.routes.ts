@@ -26,6 +26,7 @@ import { sendSuccess } from '../utils/response.js';
 import { generateCode, generateOtp } from '../utils/jwt.js';
 import {
   createPaymentOrder,
+  getPublicPaymentConfig,
   verifyPaymentSignature,
   verifyWebhookSignature,
 } from '../services/payment.service.js';
@@ -380,7 +381,16 @@ router.post('/checkout', authenticate, async (req, res, next) => {
     const orderNumber = generateCode('ORD', 8);
     const deliveryOtp = generateOtp(6);
     const isCod = body.paymentMethod === 'cod';
-    const paymentIntent = createPaymentOrder(hydrated.summary.total, body.paymentMethod);
+    let paymentIntent;
+    try {
+      paymentIntent = await createPaymentOrder(hydrated.summary.total, body.paymentMethod, orderNumber);
+    } catch (payErr) {
+      // Roll back reserved stock if payment gateway order initialization fails
+      for (const r of reserved) {
+        await Product.updateOne({ _id: r.productId }, { $inc: { stock: r.quantity, soldCount: -r.quantity } });
+      }
+      throw payErr;
+    }
 
     const order = await Order.create({
       orderNumber,
@@ -524,11 +534,13 @@ router.post('/checkout', authenticate, async (req, res, next) => {
       await Coupon.updateOne({ code: hydrated.appliedCoupon.code }, { $inc: { usedCount: 1 } });
     }
 
-    // Clear active cart items for COD; for online payments clear on checkout intent (or preserve)
-    await Cart.updateOne(
-      { userId: req.user!.id },
-      { $pull: { items: { savedForLater: { $ne: true } } }, $unset: { couponCode: 1 } }
-    );
+    // Clear active cart items immediately only for COD; for online payments clear after verification
+    if (isCod) {
+      await Cart.updateOne(
+        { userId: req.user!.id },
+        { $pull: { items: { savedForLater: { $ne: true } } }, $unset: { couponCode: 1 } }
+      );
+    }
 
     if (isCod) {
       const earnedPts = Math.floor(order.totalAmount / 50);
@@ -548,6 +560,49 @@ router.post('/checkout', authenticate, async (req, res, next) => {
       201,
       isCod ? 'Order placed successfully' : 'Order created — complete payment verification'
     );
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Public payment gateway config (safe keyId only — never exposes secret)
+router.get('/payments/config', (_req, res) => {
+  return sendSuccess(res, getPublicPaymentConfig());
+});
+
+// Mark an abandoned/failed online checkout as cancelled and restore reserved stock
+router.post('/payments/cancel', authenticate, async (req, res, next) => {
+  try {
+    const { orderId, reason } = z
+      .object({ orderId: z.string(), reason: z.string().optional() })
+      .parse(req.body);
+    const order = await Order.findOne({ _id: orderId, userId: req.user!.id });
+    if (!order) throw Errors.notFound('Order not found');
+    if (order.paymentStatus === 'captured') {
+      throw Errors.conflict('Order is already paid and cannot be cancelled as unpaid');
+    }
+    if (order.status === 'cancelled') {
+      return sendSuccess(res, { order, alreadyCancelled: true });
+    }
+
+    order.status = 'cancelled';
+    order.paymentStatus = 'failed';
+    order.cancelledAt = new Date();
+    order.cancelReason = reason || 'Payment cancelled or failed at checkout';
+    await order.save();
+
+    await Payment.updateOne({ orderId: order._id }, { status: 'failed' });
+    const subs = await SubOrder.find({ orderId: order._id });
+    for (const sub of subs) {
+      sub.status = 'cancelled';
+      sub.timeline.push({ status: 'cancelled', note: order.cancelReason, timestamp: new Date() });
+      await sub.save();
+      for (const it of sub.items) {
+        await Product.updateOne({ _id: it.productId }, { $inc: { stock: it.quantity, soldCount: -it.quantity } });
+      }
+    }
+
+    return sendSuccess(res, { order }, 200, 'Pending payment cancelled and stock released');
   } catch (err) {
     next(err);
   }
@@ -621,6 +676,11 @@ router.post('/payments/verify', authenticate, async (req, res, next) => {
 
       // Forward DeliveryTask is created only when the seller marks the suborder "ready_for_pickup".
     }
+
+    await Cart.updateOne(
+      { userId: req.user!.id },
+      { $pull: { items: { savedForLater: { $ne: true } } }, $unset: { couponCode: 1 } }
+    );
 
     await User.updateOne({ _id: req.user!.id }, { $inc: { loyaltyPoints: Math.floor(order.totalAmount / 50) } });
     await createNotification({

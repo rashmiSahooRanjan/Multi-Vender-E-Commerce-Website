@@ -27,8 +27,14 @@ services:
         value: lax
       - key: ENABLE_DEMO_ACCOUNTS
         value: "true"
+      - key: PAYMENT_PROVIDER
+        value: razorpay
+      - key: RAZORPAY_KEY_ID
+        sync: false # Paste your Razorpay Key ID (rzp_test_... or rzp_live_...) in Render dashboard
+      - key: RAZORPAY_KEY_SECRET
+        sync: false # Paste your Razorpay Key Secret in Render dashboard
       - key: ALLOW_PAYMENT_SIMULATOR
-        value: "true"
+        value: "false"
       - key: ALLOW_ADMIN_SIGNUP
         value: "true"
       - key: ADMIN_SETUP_CODE
